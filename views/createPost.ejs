@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatePost</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: white;
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding-top: 60px;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            padding: 24px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        form input {
+            text-transform: capitalize;
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            background-color: #ffffff44;
+            font-size: 14px;
+        }
+
+        form input::placeholder {
+            color: #ffffff;
+        }
+
+        form button {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        form button:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .alt-btn {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #38bdf8;
+            background: transparent;
+            color: #38bdf8;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .alt-btn:hover {
+            background: #38bdf8;
+            color: #020617;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-wrapper">
+        <div class="card">
+            <h2>Create New Post</h2>
+
+            <form action="/createPost" method="post" enctype="multipart/form-data">
+                <input type="title" name="title" placeholder="Enter title" required>
+                <input type="desc" name="desc" placeholder="Enter desc" required>
+                <input type="file" name="image" required>
+                <button type="submit">Create</button>
+            </form>
+
+            <a href="/profile">
+                <button class="alt-btn">Go Back to Home Page</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>
