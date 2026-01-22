@@ -27,7 +27,7 @@ app.post('/register', upload.single('image'), async (req, res) => {
 })
 // Login User With Jwt Token
 app.post('/login', async (req, res) => {
-    const { email, password } = req.body;
+    const { email, password } = req.body
     const user = await userModel.findOne({ email })
     if (!user) return res.send('User Not Found')
     const result = await bcrypt.compare(password, user.password)
@@ -35,35 +35,39 @@ app.post('/login', async (req, res) => {
     const token = jwt.sign({ email, userid: user._id }, "sh4u")
     res.cookie('token', token)
     res.redirect('/profile')
-})
-// isLoggedIn Function
+});
+
+// ===== Middleware for Auth =====
 function isLoggedIn(req, res, next) {
     const token = req.cookies.token;
-    if (!token) return res.redirect('/login')
+    if (!token) return res.redirect('/login');
     const { userid, email } = jwt.verify(token, "sh4u");
     req.user = { _id: userid, email };
-    next()
+    next();
 }
+
 // Profile Route
 app.get('/profile', isLoggedIn, async (req, res) => {
-    const user = await userModel.findOne(req.user.userid).populate('posts');
-    const posts = await postModel.find()
-    res.render('profile', { user, posts })
+    const user = await userModel.findById(req.user._id).populate('posts')
+    res.render('profile', { user })
+    console.log(user)
 })
+
 app.get('/logout', (req, res) => {
     res.clearCookie('token')
     res.redirect('/login')
 })
+
 app.get('/createPost', async (req, res) => {
     res.render('createPost')
 })
+
 app.post('/createPost', isLoggedIn, upload.single('image'), async (req, res) => {
     const { title, desc } = req.body;
     const imagefile = req.file ? req.file.filename : null;
     const post = await postModel.create({ title, desc, image: imagefile, user: req.user._id });
-    await userModel.findByIdAndUpdate(req.user.userid, { $push: { posts: post._id } });
+    await userModel.findByIdAndUpdate(req.user._id, { $push: { posts: post._id } });
     res.redirect('/profile')
-    console.log(post)
 })
 
 app.get('/editPost/:id', async (req, res) => {
@@ -82,5 +86,11 @@ app.get('/delete/:id', async (req, res) => {
     await postModel.findByIdAndDelete(req.params.id);
     res.redirect('/profile')
 })
+
+app.get('/singlePost/:id', async (req, res) => {
+    const post = await postModel.findById(req.params.id)
+    res.render('singlePost', { post })
+})
+
 
 app.listen(3000, () => { console.log('server is running on http://localhost:3000') })

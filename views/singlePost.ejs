@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SinglePost</title>
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #020617, #0f172a);
+        color: white;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+    }
+
+    .card {
+        width: fit-content;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(14px);
+        padding: 24px;
+        margin: 24px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .alt-btn {
+        width: 250px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #38bdf8;
+        background: transparent;
+        color: #38bdf8;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-bottom: 12px;
+
+    }
+
+    h2 {
+        margin-bottom: 12px;
+
+    }
+
+    .BX {
+        display: flex;
+    }
+
+    img {
+        height: 444px;
+    }
+
+    h4 {
+        font-family: sans-serif;
+        text-transform: capitalize;
+    }
+
+    p {
+        font-family: sans-serif;
+        text-transform: capitalize;
+        color: rgba(240, 248, 255, 0.719);
+        font-size: 12px;
+    }
+</style>
+
+<body>
+
+    <div class="card">
+        <h2>Single Post</h2>
+        <a href="/profile">
+            <button class="alt-btn">Go Back to Home Page</button>
+        </a>
+        <div class="BX">
+            <img src="http://localhost:3000/uploads/<%= post.image %>" alt="">
+        </div>
+        <br>
+        <h4>
+            Title : <%= post.title %>
+        </h4>
+        <p>
+            Title : <%= post.desc %>
+        </p>
+    </div>
+
+</body>
+
+</html>

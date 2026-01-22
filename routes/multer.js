@@ -7,7 +7,8 @@ const storage = multer.diskStorage({
         cb(null, path.join(__dirname, '../uploads'))
     },
     filename: function (req, file, cb) {
-        cb(null, uuidv4() + (file.originalname))
+        const uniqueName = uuidv4()
+        cb(null, uniqueName + path.extname(file.originalname))
     }
 })
 
